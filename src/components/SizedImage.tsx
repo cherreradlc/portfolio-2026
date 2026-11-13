@@ -30,6 +30,7 @@ export default function SizedImage({
   maxWidth,
   maxHeight,
   priority,
+  quality,
 }: {
   src: string;
   alt: string;
@@ -39,6 +40,8 @@ export default function SizedImage({
   maxWidth?: number;
   maxHeight?: number;
   priority?: boolean;
+  /** 90 para gráficas con texto fino (en next.config); si no, 75. */
+  quality?: 90;
 }) {
   const size = IMAGE_SIZES[src] ?? { w: 1600, h: 1000 };
   const max = maxCssWidth(src, { density, maxWidth, maxHeight });
@@ -53,6 +56,7 @@ export default function SizedImage({
       sizes={sizes ?? `(max-width: ${max}px) 100vw, ${max}px`}
       unoptimized={size.w < SMALL}
       priority={priority}
+      quality={quality}
       className={`h-auto w-full ${className}`}
       style={{ maxWidth: max }}
     />

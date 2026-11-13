@@ -339,6 +339,8 @@ function ZoomImage({ img, onZoom, sizes }: { img: Img; onZoom: (img: Img) => voi
         sizes={sizes}
         maxWidth={img.maxWidth}
         maxHeight={860}
+        // las imágenes de un caso son gráficas con letra chica: con más calidad no se ven sucias
+        quality={90}
         className="!max-w-none transition-transform duration-[1.2s] ease-[var(--ease-fluid)] group-hover:scale-[1.02]"
       />
     </motion.button>
