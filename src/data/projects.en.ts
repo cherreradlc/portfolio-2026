@@ -269,6 +269,189 @@ export const PROJECTS_EN: Project[] = [
     ],
   },
   {
+    slug: "papeleria-matrimonio",
+    kind: "diseno",
+    title: "Wedding stationery",
+    short: "Seven printed pieces for a 59-guest wedding: from each table captain's card to an A1 sign made from 4 A3 sheets.",
+    category: "Graphic design · Stationery",
+    tags: [
+      "Graphic design",
+      "Print",
+      "Stationery"
+    ],
+    year: "2026",
+    role: "Art direction, piece design and print preparation",
+    tools: [
+      "Claude Code",
+      "HTML and CSS for print",
+      "Real-ESRGAN (AI)"
+    ],
+    accent: "sage",
+    cover: "/projects/papeleria-boda/portada.jpg",
+    coverAlt: "The wedding stationery on a table: sign, table card, place cards and kit",
+    intro: "Two friends needed all their wedding stationery in under a week, printed at home on the paper they already had. I designed it as one system: two palettes, two typefaces, and sizes planned around each printer and each cut.",
+    blocks: [
+      {
+        type: "stats",
+        items: [
+          {
+            value: "7",
+            label: "different pieces, one system"
+          },
+          {
+            value: "59",
+            label: "guests, each with their own card"
+          },
+          {
+            value: "4",
+            label: "A3 sheets make the A1 sign"
+          }
+        ]
+      },
+      {
+        type: "text",
+        eyebrow: "The brief",
+        title: "Everything printed at home, with what there was",
+        body: [
+          "The bride already had the paper: A3 sheets, letter sheets and 12 textured opaline cards. Every piece had to fit those formats and come out of a home printer, so I designed the sizes before the decoration.",
+          "The pieces fall into two families. The party ones get people going: cards for the table captains, a kit for the morning after, a game and questions for the couple. The table ones bring order: place cards, table number signs and a sign so every guest knows where to sit on arrival."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/sistema.jpg",
+        alt: "Stationery color palette and typefaces"
+      },
+      {
+        type: "text",
+        eyebrow: "Visual system",
+        title: "Two palettes for two moments",
+        body: [
+          "The party pieces are navy and gold: readable in low light, and they feel like a celebration. The table pieces are olive and champagne, taken from the decor palette the bride sent me, so the stationery blends with the flowers and candles.",
+          "What ties both families together is the type: a script for names and titles, and a classic serif for everything that has to be read quickly."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/capitan.jpg",
+        alt: "Table captain card: front and back",
+        caption: "Faces are blurred and names changed to protect the guests' privacy."
+      },
+      {
+        type: "list",
+        eyebrow: "Table captains",
+        title: "One card per captain, with their own face",
+        items: [
+          {
+            title: "Every captain is unique",
+            body: "I put each person's face on the captain illustration, cut out by hand with an even black outline so it reads as a sticker. Each captain recognizes their card at a glance."
+          },
+          {
+            title: "A hole that fits the bottle",
+            body: "The card hangs from the neck of a 750 ml bottle: the hole is 3.4 cm, just wider than the bottle's mouth, so it slides on and stays put."
+          },
+          {
+            title: "Front and back aligned",
+            body: "The back is the same for everyone and is mirrored on the A3 sheet, so when printed double-sided each back lands right behind its card."
+          },
+          {
+            title: "Chosen, in the right gender",
+            body: "The Spanish text changes for each captain, so nobody gets a card in the wrong gender."
+          }
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/kit.jpg",
+        alt: "Emergency kit card and game strips"
+      },
+      {
+        type: "text",
+        eyebrow: "Kit and game",
+        title: "Sizes that separate with a single cut",
+        body: [
+          "The 60 hangover-kit cards are 8 × 10 cm, butted against each other on the A3 sheet: one cut separates two cards, and 5 sheets cover them all. All the text fits at 12 pt, as the bride asked.",
+          "The 21 game prompts are strips as wide as a letter sheet. Long prompts shrink until they fit on two lines, so none of them looks cramped."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/mesa.jpg",
+        alt: "Place card, table sign assembled and unfolded"
+      },
+      {
+        type: "list",
+        eyebrow: "The tables",
+        title: "Made to fold and stand on their own",
+        items: [
+          {
+            title: "The name on both sides",
+            body: "The place card folds in half. The back is printed upside down, so once folded it reads the right way from either side of the table."
+          },
+          {
+            title: "A sign that stands by itself",
+            body: "The table sign is a tent with a base, like the reference the bride brought. I marked the folds and a striped strip for the glue, so it can be assembled without instructions."
+          },
+          {
+            title: "One guest list",
+            body: "The place cards and the sign read the same list. When the seating arrived I entered it once and both pieces updated, with no risk of them disagreeing."
+          },
+          {
+            title: "Counted for the opaline sheets",
+            body: "9 place cards and 2 table signs per sheet: everything fits in 10 of the 12 opaline sheets, leaving 2 for a test print."
+          }
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/hd.jpg",
+        alt: "Before and after: the flowers and the embossed background"
+      },
+      {
+        type: "text",
+        eyebrow: "Image quality",
+        title: "Flowers that hold up at A1",
+        body: [
+          "The bride picked watercolor flowers and an embossed-paper background, but both images were small: printed at A1 they would have looked blurry. I enlarged them 4× with an AI model that rebuilds detail, and they ended up above 300 dpi.",
+          "The embossing came in white. I tinted it champagne and kept the lines only slightly darker, so it feels like engraved paper without competing with the names."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/letrero.jpg",
+        alt: "Welcome sign with the 6 tables and their guests"
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/partes.jpg",
+        alt: "The sign split into 4 A3 sheets"
+      },
+      {
+        type: "text",
+        eyebrow: "The sign",
+        title: "An A1 sign from a home printer",
+        body: [
+          "The sign is 59.4 × 84.1 cm, but the bride only had A3 paper and a printer that prints borderless. Four A3 sheets make exactly one A1, so I split it in four.",
+          "To hide the seam, I moved the second row of tables down until the horizontal cut fell in the empty space between rows. No table title is cut in half."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/hoja.jpg",
+        alt: "Letter sheet with 9 place cards ready to cut"
+      },
+      {
+        type: "text",
+        eyebrow: "Before printing",
+        title: "Checking the data is design too",
+        body: [
+          "Before building the cards I compared the list the bride was given with the real replies from the digital invitation. I found three differences: a guest marked as attending who wasn't coming, a surname spelled two ways, and an allergy the caterer hadn't been told about.",
+          "I showed her a single sheet with the three table pieces before printing. She approved it as it was; the final version only changed the data."
+        ]
+      }
+    ]
+  },
+  {
     slug: "hila",
     kind: "diseno",
     title: "Hila — Brand system",

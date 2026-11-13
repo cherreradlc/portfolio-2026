@@ -338,6 +338,189 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "papeleria-matrimonio",
+    kind: "diseno",
+    title: "Papelería de matrimonio",
+    short: "Siete piezas impresas para un matrimonio de 59 invitados: desde la tarjeta de cada capitán de mesa hasta un letrero A1 armado con 4 hojas A3.",
+    category: "Diseño gráfico · Papelería",
+    tags: [
+      "Diseño gráfico",
+      "Impresión",
+      "Papelería"
+    ],
+    year: "2026",
+    role: "Dirección de arte, diseño de las piezas y preparación para imprimir",
+    tools: [
+      "Claude Code",
+      "HTML y CSS para impresión",
+      "Real-ESRGAN (IA)"
+    ],
+    accent: "sage",
+    cover: "/projects/papeleria-boda/portada.jpg",
+    coverAlt: "Las piezas de la papelería del matrimonio sobre una mesa: letrero, cartel, tarjetas y kit",
+    intro: "Una pareja de amigos necesitaba toda la papelería de su matrimonio en menos de una semana, impresa en casa y en el papel que ya tenían. La diseñé como un solo sistema: dos tonos, dos tipografías y medidas pensadas para cada impresora y cada corte.",
+    blocks: [
+      {
+        type: "stats",
+        items: [
+          {
+            value: "7",
+            label: "piezas distintas, un solo sistema"
+          },
+          {
+            value: "59",
+            label: "invitados, cada uno con su tarjeta"
+          },
+          {
+            value: "4",
+            label: "hojas A3 forman el letrero A1"
+          }
+        ]
+      },
+      {
+        type: "text",
+        eyebrow: "El encargo",
+        title: "Todo impreso en casa, con lo que había",
+        body: [
+          "La novia ya tenía el papel: hojas A3, hojas carta y 12 opalinas rugosas. Cada pieza tenía que caber en esos formatos y salir de una impresora casera, así que diseñé las medidas antes que el adorno.",
+          "Las piezas se dividen en dos familias. Las de la fiesta animan a la gente: tarjetas para los capitanes de mesa, el kit para el día después, un juego y preguntas a los novios. Las de la mesa ordenan: tarjetas de nombre, carteles con el número de mesa y un letrero para que cada invitado sepa dónde sentarse al llegar."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/sistema.jpg",
+        alt: "Paleta de colores y tipografías de la papelería"
+      },
+      {
+        type: "text",
+        eyebrow: "Sistema visual",
+        title: "Dos tonos para dos momentos",
+        body: [
+          "Las piezas de la fiesta van en azul noche y oro: se leen con poca luz y se sienten de celebración. Las de la mesa van en verde olivo y champán, tomados de la paleta que me mandó la novia para la decoración, para que la papelería se confunda con las flores y las velas.",
+          "Lo que une a las dos familias es la tipografía: una caligráfica para nombres y títulos, y una serif clásica para todo lo que hay que leer rápido."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/capitan.jpg",
+        alt: "Tarjeta del capitán de mesa: frente y reverso",
+        caption: "Las caras están difuminadas y los nombres cambiados, para cuidar la privacidad de los invitados."
+      },
+      {
+        type: "list",
+        eyebrow: "Capitanes de mesa",
+        title: "Una tarjeta por capitán, con su propia cara",
+        items: [
+          {
+            title: "Cada capitán es único",
+            body: "Puse la cara de cada uno sobre la ilustración del capitán, recortada a mano y con un borde negro parejo para que parezca un sticker. Así, cada capitán reconoce su tarjeta al tiro."
+          },
+          {
+            title: "Un hoyo que calza en la botella",
+            body: "La tarjeta cuelga del cuello de una botella de 750 ml: el hoyo mide 3,4 cm, apenas más que la boca de la botella, para que entre sin soltarse."
+          },
+          {
+            title: "Frente y reverso alineados",
+            body: "El reverso es igual para todos y va en espejo en la hoja A3, para que al imprimir por los dos lados cada reverso caiga justo detrás de su tarjeta."
+          },
+          {
+            title: "Elegido o elegida",
+            body: "El texto cambia según cada capitán, así nadie recibe una tarjeta con el género equivocado."
+          }
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/kit.jpg",
+        alt: "Tarjeta del kit de emergencia y tiras del juego"
+      },
+      {
+        type: "text",
+        eyebrow: "Kit y juego",
+        title: "Medidas que se cortan con un solo corte",
+        body: [
+          "Las 60 tarjetas del kit para la caña van de 8 × 10 cm, pegadas unas a otras en la hoja A3: un solo corte separa dos tarjetas, y 5 hojas bastan para todas. Todo el texto entra en letra de 12 puntos, como pidió la novia.",
+          "Las 21 frases del juego van en tiras del ancho de una hoja carta. Las frases largas achican su letra hasta caber en dos líneas, para que ninguna se vea apretada."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/mesa.jpg",
+        alt: "Tarjeta de nombre, cartel de mesa armado y desplegado"
+      },
+      {
+        type: "list",
+        eyebrow: "Las mesas",
+        title: "Pensadas para doblarse y sostenerse solas",
+        items: [
+          {
+            title: "El nombre por los dos lados",
+            body: "La tarjeta de nombre se dobla por la mitad. La cara de atrás va de cabeza, así al doblarla se lee derecha desde cualquier lado de la mesa."
+          },
+          {
+            title: "Un cartel que se para solo",
+            body: "El cartel de mesa es una carpa con base, como en la referencia que trajo la novia. Marqué los dobleces y una franja rayada donde va el pegamento, para armarlo sin instrucciones."
+          },
+          {
+            title: "Una sola lista de invitados",
+            body: "Las tarjetas de nombre y el letrero leen la misma lista. Cuando llegó la distribución de las mesas, la anoté una vez y se actualizaron las dos piezas, sin riesgo de que no coincidieran."
+          },
+          {
+            title: "Contadas para las opalinas",
+            body: "9 tarjetas de nombre por hoja y 2 carteles por hoja: todo entra en 10 de las 12 opalinas, y quedan 2 para una prueba de impresión."
+          }
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/hd.jpg",
+        alt: "Antes y después de las flores y del fondo con relieve"
+      },
+      {
+        type: "text",
+        eyebrow: "Calidad de imagen",
+        title: "Flores que aguantan un tamaño A1",
+        body: [
+          "La novia eligió unas flores en acuarela y un fondo de papel con relieve, pero las dos imágenes eran chicas: impresas en A1 se habrían visto borrosas. Las agrandé 4 veces con un modelo de IA que reconstruye el detalle, y quedaron a más de 300 puntos por pulgada.",
+          "El relieve venía en blanco. Lo teñí al tono champán y dejé las líneas apenas más oscuras, para que se sienta como papel grabado sin competir con los nombres."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/letrero.jpg",
+        alt: "Letrero de bienvenida con las 6 mesas y sus invitados"
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/partes.jpg",
+        alt: "El letrero dividido en 4 hojas A3"
+      },
+      {
+        type: "text",
+        eyebrow: "El letrero",
+        title: "Un A1 que sale de una impresora casera",
+        body: [
+          "El letrero mide 59,4 × 84,1 cm, pero la novia solo tenía hojas A3 y una impresora que imprime sin bordes. Cuatro A3 forman exactamente un A1, así que lo dividí en cuatro.",
+          "Para que la unión no se note, bajé la segunda fila de mesas hasta que el corte horizontal cayera en el espacio vacío entre filas. Ningún título de mesa queda partido."
+        ]
+      },
+      {
+        type: "image",
+        src: "/projects/papeleria-boda/hoja.jpg",
+        alt: "Hoja carta con 9 tarjetas de nombre listas para cortar"
+      },
+      {
+        type: "text",
+        eyebrow: "Antes de imprimir",
+        title: "Revisar los datos también es diseño",
+        body: [
+          "Antes de armar las tarjetas comparé la lista que le entregaron a la novia con las respuestas reales de la invitación digital. Encontré tres diferencias: un invitado que figuraba confirmado y no iba, un apellido escrito de dos formas y una alergia que faltaba avisar al banquetero.",
+          "Le mostré una lámina con las tres piezas de la mesa antes de imprimir. La aprobó tal cual, y la última versión solo cambió los datos."
+        ]
+      }
+    ]
+  },
+  {
     slug: "hila",
     kind: "diseno",
     title: "Hila — Sistema de marca",
