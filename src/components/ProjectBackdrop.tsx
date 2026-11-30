@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 /**
  * A faint, themed background for each project card on the home page, behind
  * the phones: produce for Fresco, the bride's watercolour flowers for the
- * summer invitation. Kept at low opacity so the project stays the hero.
+ * summer invitation, line icons (camera, heart, comment, play) for the album. Kept at low opacity so the project stays the hero.
  */
 
 type Spot = { x: number; y: number; r: number; s: number; icon: string };
@@ -24,6 +24,20 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M6 34h36" />
       <circle cx="30" cy="27" r="2.5" />
       <circle cx="20" cy="30" r="1.8" />
+    </>
+  ),
+  camara: (
+    <>
+      <path d="M7 16h7l3-5h14l3 5h7v22H7z" />
+      <circle cx="24" cy="26" r="7" />
+    </>
+  ),
+  corazon: <path d="M24 40S8 30 8 18a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 12-16 22-16 22z" />,
+  globo: <path d="M8 10h32v22H20l-8 7v-7H8z" />,
+  play: (
+    <>
+      <circle cx="24" cy="24" r="16" />
+      <path d="M20 16v16l13-8z" />
     </>
   ),
   moneda: (
@@ -47,6 +61,7 @@ const LAYOUT: Omit<Spot, "icon">[] = [
 ];
 
 const SETS: Record<string, { icons: string[]; color: string; opacity: number }> = {
+  "album-matrimonio": { icons: ["camara", "corazon", "globo", "play", "corazon", "camara", "play", "globo"], color: "#5b5a3e", opacity: 0.28 },
   fresco: { icons: ["palta", "huevo", "queso", "moneda", "huevo", "palta", "moneda", "queso"], color: "#3e7d3a", opacity: 0.3 },
 };
 

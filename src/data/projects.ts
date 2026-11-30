@@ -1,5 +1,6 @@
 import { FRESCO_CODE, FRESCO_LINEAS } from "./code/fresco";
 import { INVITACION_CODE, INVITACION_LINEAS } from "./code/invitacion";
+import { ALBUM_CODE, ALBUM_LINEAS } from "./code/album";
 
 /**
  * Every project in the portfolio, in display order. Case-study pages are built
@@ -334,6 +335,121 @@ export const PROJECTS: Project[] = [
         type: "quote",
         text: "Entendiste perfectamente lo que quería. La plataforma es súper fácil de usar. 100% recomendada.",
         author: "Novia",
+      },
+    ],
+  },
+  {
+    slug: "album-matrimonio",
+    kind: "frontend",
+    title: "Álbum compartido de matrimonio",
+    short: "Un álbum web donde los invitados suben fotos y videos, reaccionan y comentan, y los novios aprueban lo que se publica.",
+    category: "UX/UI · Producto digital",
+    tags: ["UX/UI", "Producto digital", "Web"],
+    year: "2026",
+    role: "Diseño de experiencia e interfaz, y construcción con IA",
+    tools: ["Diseño UI", "Claude Code", "Supabase", "Cloudflare R2", "Vercel"],
+    accent: "sage",
+    cover: "/projects/album-boda/portada.jpg",
+    coverAlt: "Portada del álbum con flores de acuarela y el botón para subir fotos",
+    screens: ["/projects/album-boda/portada.jpg", "/projects/album-boda/galeria.jpg", "/projects/album-boda/visor.jpg"],
+    intro:
+      "Después del matrimonio, las fotos quedaron repartidas en los celulares de los invitados. Los novios necesitaban juntarlas en un solo lugar: bonito, fácil para cualquiera y sin perder el control de lo que se publica.",
+    blocks: [
+      {
+        type: "stats",
+        items: [
+          { value: "1 link", label: "para ver, subir, reaccionar y comentar, sin crear cuentas" },
+          { value: "38 → 4 s", label: "desde que se presiona Subir, con 18 fotos de 12 MP (prueba en un celular simulado)" },
+          { value: "4×", label: "más liviano: un minuto de video en 1080p pasó de 96 a 22 MB, comprimido en el mismo celular (prueba)" },
+        ],
+      },
+      {
+        type: "text",
+        eyebrow: "La necesidad",
+        title: "Las fotos estaban en todas partes, menos con los novios",
+        body: [
+          "Tras el matrimonio, cada invitado tenía sus propias fotos y videos. Mandarlos por WhatsApp los comprime y los pierde entre mensajes, y nadie iba a crear una cuenta en otra aplicación solo para compartirlos.",
+          "La novia quería un álbum con la misma identidad de su papelería, donde cualquiera pudiera subir lo suyo, reaccionar, comentar y descargar. Más adelante sumó una condición: nada se publica sin que ella lo vea primero.",
+        ],
+      },
+      {
+        type: "phones",
+        eyebrow: "El invitado",
+        title: "Abrir, mirar y dejar un recuerdo",
+        body: "Las fotos y los nombres de esta demostración están cambiados: los novios aparecen como Isidora y Martín.",
+        images: [
+          { src: "/projects/album-boda/portada.jpg", alt: "Portada del álbum con flores de acuarela", caption: "La portada invita a compartir desde el primer segundo." },
+          { src: "/projects/album-boda/mensajes.jpg", alt: "Libro de visitas con un mensaje destacado", caption: "Un libro de visitas: “¿Cómo lo pasaste?”." },
+          { src: "/projects/album-boda/galeria.jpg", alt: "Grilla de fotos con filtros y botones para ordenar", caption: "Fotos o videos, y lo más reciente o lo más antiguo primero." },
+          { src: "/projects/album-boda/visor.jpg", alt: "Foto abierta de borde a borde con reacciones debajo", caption: "La foto de borde a borde; las reacciones, justo debajo." },
+          { src: "/projects/album-boda/comentarios.jpg", alt: "Comentarios con el nombre de cada invitado", caption: "Para comentar, primero se escribe el nombre." },
+        ],
+      },
+      {
+        type: "phones",
+        eyebrow: "Subir",
+        title: "Muchas fotos, en pocos segundos",
+        body: "Cada foto se prepara una sola vez, apenas se elige, mientras el invitado escribe su nombre; al presionar Subir solo queda enviarlas, de a cuatro. Los videos se comprimen a 720p en el mismo celular y viajan directo a Cloudflare R2.",
+        images: [
+          { src: "/projects/album-boda/subir.jpg", alt: "Ventana para subir varias fotos con el nombre del invitado", caption: "El nombre una vez, y todas las fotos que quiera." },
+          { src: "/projects/album-boda/gracias.jpg", alt: "Mensaje de gracias tras subir", caption: "Se avisa que se revisa, sin decir quién lo hace." },
+        ],
+      },
+      {
+        type: "phones",
+        eyebrow: "Los novios",
+        title: "Nada se publica sin su visto bueno",
+        body: "Cuando alguien sube algo, a la novia le llega un correo con las miniaturas. Entra con el mismo usuario de su invitación y decide qué aparece.",
+        images: [
+          { src: "/projects/album-boda/correo.jpg", alt: "Correo de aviso con miniaturas de lo subido", caption: "Un correo con lo nuevo y un botón para revisar." },
+          { src: "/projects/album-boda/admin-revisar.jpg", alt: "Panel con fotos por revisar y botones aprobar o rechazar", caption: "Aprobar, rechazar o aprobar todo de una vez." },
+          { src: "/projects/album-boda/admin-publicadas.jpg", alt: "Fotos publicadas con botón borrar que pide confirmación", caption: "Borrar pide un segundo toque, para no equivocarse." },
+        ],
+      },
+      {
+        type: "text",
+        eyebrow: "Cómo evolucionó",
+        title: "Publicado primero, mejorado con la novia",
+        body: [
+          "La primera versión salió con galería, reacciones, comentarios y subida de fotos y videos. Probándola desde el celular aparecieron dos problemas: comentar fallaba fuera de https y las tandas grandes eran lentas. Los corregí y las subidas pasaron a ir de a cuatro.",
+          "Después vinieron los pedidos de la novia: un libro de visitas, videos más largos (de 50 a 500 MB, con Cloudflare R2) y, sobre todo, control. Para eso diseñé la revisión, el aviso por correo y su panel.",
+          "Con invitados ya usándolo, ajusté lo que más se notaba: las fotos se preparan una sola vez apenas se eligen, los videos se comprimen en el celular antes de subirse y, a pedido de la novia, el álbum abre con lo último que ella aprobó, con botones para ver lo más reciente o lo más antiguo.",
+        ],
+      },
+      {
+        type: "code",
+        eyebrow: "Diseño + IA",
+        title: "Diseñado por mí, construido con IA",
+        body: [
+          "El álbum es un sitio real: los invitados suben desde su celular y los novios revisan desde su panel. Yo diseñé la experiencia y las pantallas; el código lo construí con IA (Claude Code) sobre Supabase, Cloudflare R2 y Vercel, probando cada cambio en celular y computador.",
+          "Las reglas que cuidan el álbum viven en la base de datos, no en la pantalla: aunque alguien intente saltarse la revisión, no puede. Estos son fragmentos reales.",
+        ],
+        stack: ["HTML, CSS y JavaScript", "Supabase (PostgreSQL)", "Cloudflare R2", "WebCodecs", "Vercel Functions", "Gmail (avisos)", `${ALBUM_LINEAS.toLocaleString("es-CL")} líneas de código`],
+        files: [
+          { label: "Revisión obligatoria", name: "supabase/galeria-moderacion.sql", lang: "sql", code: ALBUM_CODE.revision, caption: "Todo lo que sube un invitado entra como “por revisar”, y solo los novios con sesión pueden aprobarlo o borrarlo. La regla está en la base de datos, así que no hay forma de saltársela." },
+          { label: "preparar() + trabajador()", name: "public/app.js", code: ALBUM_CODE.subir, caption: "Cada foto se abre una sola vez apenas se elige, de a tres: de ahí salen la versión para subir y su miniatura. Al presionar Subir, cuatro “trabajadores” vacían la fila." },
+          { label: "comprimirVideo()", name: "public/app.js", code: ALBUM_CODE.comprimir, caption: "Convierte el video a 720p con el chip de video del celular antes de subirlo. Si se perdería la imagen o el sonido, o casi no ahorra peso, se sube el original." },
+          { label: "galeria_aviso()", name: "supabase/galeria-moderacion.sql", lang: "sql", code: ALBUM_CODE.aviso, caption: "Junta lo nuevo en un solo correo, como máximo cada 3 minutos: si alguien sube 20 fotos, a la novia le llega un aviso, no veinte." },
+        ],
+      },
+      {
+        type: "list",
+        eyebrow: "Decisiones de diseño",
+        title: "Pensado para todos los invitados",
+        items: [
+          { title: "Sin cuentas", body: "Basta con escribir el nombre: así puede subir fotos cualquier invitado, de cualquier edad." },
+          { title: "Crédito con una cámara", body: "Bajo cada foto, una cámara pequeña con el nombre de quien la subió." },
+          { title: "El nombre antes del comentario", body: "La casilla se activa al escribir el nombre: siempre se sabe quién comentó." },
+          { title: "Revisión discreta", body: "El invitado sabe que lo subido se revisa, pero no quién lo revisa." },
+          { title: "La misma identidad", body: "Relieve champán, acuarelas y oliva de la papelería del matrimonio." },
+          { title: "Descargar en buena calidad", body: "Cada foto se baja con un toque y se ve bien también impresa." },
+          { title: "Lo nuevo, arriba", body: "Al entrar se ve lo último que aprobaron los novios; un botón invierte el orden." },
+          { title: "Ningún video se pierde", body: "Si el celular no puede comprimir, el video se sube tal cual." },
+        ],
+      },
+      {
+        type: "quote",
+        text: "La meta: que juntar los recuerdos del matrimonio fuera tan fácil como mandar una foto por WhatsApp.",
       },
     ],
   },

@@ -1,5 +1,6 @@
 import { FRESCO_CODE, FRESCO_LINEAS } from "./code/fresco";
 import { INVITACION_CODE, INVITACION_LINEAS } from "./code/invitacion";
+import { ALBUM_CODE, ALBUM_LINEAS } from "./code/album";
 import type { Project } from "./projects";
 
 /**
@@ -265,6 +266,121 @@ export const PROJECTS_EN: Project[] = [
         type: "quote",
         text: "You understood exactly what I wanted. The platform is super easy to use. 100% recommended.",
         author: "The bride",
+      },
+    ],
+  },
+  {
+    slug: "album-matrimonio",
+    kind: "frontend",
+    title: "Shared wedding album",
+    short: "A web album where guests upload photos and videos, react and comment, and the couple approves what gets published.",
+    category: "UX/UI · Digital product",
+    tags: ["UX/UI", "Digital product", "Web"],
+    year: "2026",
+    role: "Experience and interface design, built with AI",
+    tools: ["UI design", "Claude Code", "Supabase", "Cloudflare R2", "Vercel"],
+    accent: "sage",
+    cover: "/projects/album-boda/portada.jpg",
+    coverAlt: "Album cover with watercolour flowers and the button to upload photos",
+    screens: ["/projects/album-boda/portada.jpg", "/projects/album-boda/galeria.jpg", "/projects/album-boda/visor.jpg"],
+    intro:
+      "After the wedding, the photos were scattered across the guests’ phones. The couple needed them in one place: beautiful, easy for anyone, and without losing control of what gets published.",
+    blocks: [
+      {
+        type: "stats",
+        items: [
+          { value: "1 link", label: "to view, upload, react and comment, with no accounts to create" },
+          { value: "38 → 4 s", label: "after tapping Upload, with 18 photos of 12 MP (test on a simulated phone)" },
+          { value: "4×", label: "lighter: one minute of 1080p video went from 96 to 22 MB, compressed on the phone (test)" },
+        ],
+      },
+      {
+        type: "text",
+        eyebrow: "The need",
+        title: "The photos were everywhere except with the couple",
+        body: [
+          "After the wedding, every guest had their own photos and videos. Sending them on WhatsApp compresses them and buries them in chats, and nobody was going to sign up for yet another app just to share them.",
+          "The bride wanted an album with the same look as her wedding stationery, where anyone could upload their own, react, comment and download. Later she added one condition: nothing goes live until she has seen it.",
+        ],
+      },
+      {
+        type: "phones",
+        eyebrow: "The guest",
+        title: "Open, browse and leave a memory",
+        body: "The photos and names in this demo are changed: the couple appear as Isidora and Martín.",
+        images: [
+          { src: "/projects/album-boda/portada.jpg", alt: "Album cover with watercolour flowers", caption: "The cover invites guests to share from the first second." },
+          { src: "/projects/album-boda/mensajes.jpg", alt: "Guestbook with a featured message", caption: "A guestbook: “How was it for you?”." },
+          { src: "/projects/album-boda/galeria.jpg", alt: "Photo grid with filters and sort buttons", caption: "Photos or videos, newest or oldest first." },
+          { src: "/projects/album-boda/visor.jpg", alt: "Photo opened edge to edge with reactions below", caption: "The photo edge to edge; reactions right below." },
+          { src: "/projects/album-boda/comentarios.jpg", alt: "Comments with each guest’s name", caption: "To comment, you write your name first." },
+        ],
+      },
+      {
+        type: "phones",
+        eyebrow: "Uploading",
+        title: "Lots of photos, in seconds",
+        body: "Each photo is prepared once, as soon as it’s picked, while the guest types their name; tapping Upload only has to send them, four at a time. Videos are compressed to 720p on the phone itself and travel straight to Cloudflare R2.",
+        images: [
+          { src: "/projects/album-boda/subir.jpg", alt: "Upload window with several photos and the guest’s name", caption: "Your name once, and as many photos as you like." },
+          { src: "/projects/album-boda/gracias.jpg", alt: "Thank-you message after uploading", caption: "It says uploads are reviewed, without saying who reviews them." },
+        ],
+      },
+      {
+        type: "phones",
+        eyebrow: "The couple",
+        title: "Nothing goes live without their OK",
+        body: "When someone uploads, the bride gets an email with thumbnails. She signs in with the same account as her invitation and decides what appears.",
+        images: [
+          { src: "/projects/album-boda/correo.jpg", alt: "Notification email with thumbnails of the uploads", caption: "An email with what’s new and a button to review." },
+          { src: "/projects/album-boda/admin-revisar.jpg", alt: "Dashboard with photos to review and approve or reject buttons", caption: "Approve, reject, or approve everything at once." },
+          { src: "/projects/album-boda/admin-publicadas.jpg", alt: "Published photos with a delete button asking for confirmation", caption: "Deleting needs a second tap, to avoid mistakes." },
+        ],
+      },
+      {
+        type: "text",
+        eyebrow: "How it evolved",
+        title: "Shipped first, improved with the bride",
+        body: [
+          "The first version launched with the gallery, reactions, comments and photo and video uploads. Testing it on a phone revealed two problems: commenting failed outside https, and big batches were slow. I fixed both, and uploads now go four at a time.",
+          "Then came the bride’s requests: a guestbook, longer videos (from 50 to 500 MB, with Cloudflare R2) and, above all, control. For that I designed the review step, the email notification and her dashboard.",
+          "With guests already using it, I tuned what they noticed most: photos are prepared once as soon as they’re picked, videos are compressed on the phone before uploading and, at the bride’s request, the album opens on whatever she approved last, with buttons to see newest or oldest first.",
+        ],
+      },
+      {
+        type: "code",
+        eyebrow: "Design + AI",
+        title: "Designed by me, built with AI",
+        body: [
+          "The album is a real website: guests upload from their phone and the couple reviews from their dashboard. I designed the experience and the screens; I built the code with AI (Claude Code) on Supabase, Cloudflare R2 and Vercel, testing every change on phone and desktop.",
+          "The rules that protect the album live in the database, not on the screen: even if someone tries to skip the review, they can’t. These are real excerpts.",
+        ],
+        stack: ["HTML, CSS and JavaScript", "Supabase (PostgreSQL)", "Cloudflare R2", "WebCodecs", "Vercel Functions", "Gmail (notifications)", `${ALBUM_LINEAS.toLocaleString("en-US")} lines of code`],
+        files: [
+          { label: "Mandatory review", name: "supabase/galeria-moderacion.sql", lang: "sql", code: ALBUM_CODE.revision, caption: "Everything a guest uploads enters as “to review”, and only the signed-in couple can approve or delete it. The rule lives in the database, so there is no way around it." },
+          { label: "preparar() + trabajador()", name: "public/app.js", code: ALBUM_CODE.subir, caption: "Each photo is opened only once, as soon as it’s picked, three at a time: that single pass gives the upload version and its thumbnail. On Upload, four “workers” empty the queue." },
+          { label: "comprimirVideo()", name: "public/app.js", code: ALBUM_CODE.comprimir, caption: "Converts the video to 720p with the phone’s video chip before uploading. If picture or sound would be lost, or it barely saves space, the original is uploaded instead." },
+          { label: "galeria_aviso()", name: "supabase/galeria-moderacion.sql", lang: "sql", code: ALBUM_CODE.aviso, caption: "Groups what’s new into one email, at most every 3 minutes: if someone uploads 20 photos, the bride gets one notice, not twenty." },
+        ],
+      },
+      {
+        type: "list",
+        eyebrow: "Design decisions",
+        title: "Made for every guest",
+        items: [
+          { title: "No accounts", body: "Typing your name is enough, so any guest of any age can upload photos." },
+          { title: "Credit with a camera", body: "Under each photo, a small camera with the name of who uploaded it." },
+          { title: "Name before comment", body: "The comment box unlocks once you type your name, so you always know who wrote it." },
+          { title: "Discreet review", body: "Guests know uploads are reviewed, but not who reviews them." },
+          { title: "Same identity", body: "The champagne emboss, watercolours and olive of the wedding stationery." },
+          { title: "Good-quality downloads", body: "Each photo downloads in one tap and still looks good printed." },
+          { title: "Newest on top", body: "You land on whatever the couple approved last; one button flips the order." },
+          { title: "No video gets lost", body: "If the phone can’t compress, the video is uploaded as is." },
+        ],
+      },
+      {
+        type: "quote",
+        text: "The goal: gathering the wedding memories should be as easy as sending a photo on WhatsApp.",
       },
     ],
   },
