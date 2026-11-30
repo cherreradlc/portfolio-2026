@@ -8,7 +8,7 @@ import { ACCENT_STYLES } from "../ProjectStack";
 import Magnetic from "../Magnetic";
 import { FadeUp, SplitWords } from "../Reveal";
 import { useLang } from "@/i18n/lang";
-import PhoneFan from "../PhoneFan";
+import PhoneStrips, { phoneScreens } from "../PhoneStrips";
 import SizedImage from "../SizedImage";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -97,7 +97,7 @@ export default function CaseHero({ project: p }: { project: Project }) {
         >
           {p.screens ? (
             <div className="relative aspect-[4/3] sm:aspect-[16/9]">
-              <PhoneFan screens={p.screens} height="84%" animateIn />
+              <PhoneStrips screens={phoneScreens(p)} columns={4} maxColumn={250} sizes="(max-width: 640px) 30vw, 250px" animateIn hideLastOnPhone />
             </div>
           ) : (
             // La imagen se presenta entera y a su tamaño real sobre el color

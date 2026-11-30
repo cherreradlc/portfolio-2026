@@ -103,3 +103,9 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* PhoneStrips: las columnas de pantallas suben en bucle (lista duplicada, por eso -50%) */
+@keyframes phone-strips-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}

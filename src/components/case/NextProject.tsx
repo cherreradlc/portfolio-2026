@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
-import PhoneFan from "../PhoneFan";
+import PhoneStrips, { phoneScreens } from "../PhoneStrips";
 import { useLang } from "@/i18n/lang";
 import { naturalWidth } from "../SizedImage";
 
@@ -26,7 +26,7 @@ export default function NextProject({ project: p }: { project: Project }) {
         aria-hidden="true"
       >
         {p.screens ? (
-          <PhoneFan screens={p.screens} height="78%" />
+          <PhoneStrips screens={phoneScreens(p)} columns={3} sizes="200px" />
         ) : (
           <Image
             src={p.cover}

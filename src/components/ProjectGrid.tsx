@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FadeUp } from "./Reveal";
-import PhoneFan from "./PhoneFan";
+import PhoneStrips, { phoneScreens } from "./PhoneStrips";
 import ProjectBackdrop from "./ProjectBackdrop";
 import { ACCENT_STYLES } from "./ProjectStack";
 import { useLang } from "@/i18n/lang";
@@ -72,7 +72,7 @@ export default function ProjectGrid() {
                   {p.screens ? (
                     <>
                       <ProjectBackdrop slug={p.slug} />
-                      <PhoneFan screens={p.screens} height="84%" thumb="(max-width: 640px) 32vw, 170px" />
+                      <PhoneStrips screens={phoneScreens(p)} columns={3} sizes="(max-width: 640px) 30vw, 130px" />
                     </>
                   ) : (
                     <Image
