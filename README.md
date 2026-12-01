@@ -30,7 +30,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Motion ·
 
 ## Related
 
-- [Fresco](https://github.com/cherreradlc/fresco): a sales and finance app for a small food business ([live demo](https://fresco-demo-five.vercel.app)).
+- [Fresco](https://github.com/cherreradlc/fresco): a sales and delivery app for a real food business, with an admin panel and a driver view ([demo](https://fresco-muestra.vercel.app)).
 
 ## Run it locally
 

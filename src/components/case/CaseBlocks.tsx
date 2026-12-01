@@ -142,6 +142,47 @@ function BlockView({ block: b, onZoom, flip = false }: { block: Block; onZoom: (
         </section>
       );
 
+    case "steps":
+      return (
+        <section>
+          <FadeUp>
+            <Eyebrow text={b.eyebrow} />
+          </FadeUp>
+          <SplitWords
+            as="h2"
+            text={b.title}
+            stagger={0.035}
+            className="mt-5 max-w-3xl text-[clamp(2rem,4.4vw,3.6rem)] leading-[1] font-medium tracking-[-0.035em]"
+          />
+          {b.body && (
+            <FadeUp delay={0.1}>
+              <p className="mt-6 max-w-2xl text-[17.5px] leading-[1.7] text-ink-soft">{b.body}</p>
+            </FadeUp>
+          )}
+          <ol className="mt-12 max-w-3xl">
+            {b.items.map((it, i) => (
+              <FadeUp key={it.title} delay={Math.min(i, 4) * 0.06}>
+                <li className={`relative grid grid-cols-[2.75rem_1fr] gap-x-5 sm:gap-x-7 ${i < b.items.length - 1 ? "pb-10 sm:pb-12" : ""}`}>
+                  {/* la línea que une un paso con el siguiente */}
+                  {i < b.items.length - 1 && <span aria-hidden="true" className="absolute top-12 bottom-1 left-[1.375rem] w-px -translate-x-1/2 bg-line" />}
+                  <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-[13.5px] font-medium tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="pt-1">
+                    <p className="text-[12.5px] tracking-[0.08em] text-muted uppercase">{it.when}</p>
+                    <h3 className="mt-2 text-[22px] leading-tight font-medium tracking-tight">{it.title}</h3>
+                    <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-soft">{it.body}</p>
+                  </div>
+                </li>
+              </FadeUp>
+            ))}
+          </ol>
+        </section>
+      );
+
+    case "fixes":
+      return <Fixes block={b} />;
+
     case "stats":
       return (
         <section className="grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-3">
@@ -257,6 +298,45 @@ function BlockView({ block: b, onZoom, flip = false }: { block: Block; onZoom: (
         </section>
       );
   }
+}
+
+/** Problems found while testing, and what changed: "before" and "now", side by side. */
+function Fixes({ block: b }: { block: Extract<Block, { type: "fixes" }> }) {
+  const { t } = useLang();
+  return (
+    <section>
+      <FadeUp>
+        <Eyebrow text={b.eyebrow} />
+      </FadeUp>
+      <SplitWords
+        as="h2"
+        text={b.title}
+        stagger={0.035}
+        className="mt-5 max-w-3xl text-[clamp(2rem,4.4vw,3.6rem)] leading-[1] font-medium tracking-[-0.035em]"
+      />
+      {b.body && (
+        <FadeUp delay={0.1}>
+          <p className="mt-6 max-w-2xl text-[17.5px] leading-[1.7] text-ink-soft">{b.body}</p>
+        </FadeUp>
+      )}
+      <ul className="mt-12 grid gap-4">
+        {b.items.map((it, i) => (
+          <FadeUp key={it.before} delay={Math.min(i, 4) * 0.06}>
+            <li className="grid overflow-hidden rounded-[22px] border border-line md:grid-cols-2">
+              <div className="bg-paper-2/60 p-6 sm:p-7">
+                <p className="text-[12.5px] tracking-[0.08em] text-muted uppercase">{t({ en: "Before", es: "Antes" })}</p>
+                <p className="mt-2.5 text-[16px] leading-relaxed text-ink-soft">{it.before}</p>
+              </div>
+              <div className="border-t border-line p-6 sm:p-7 md:border-t-0 md:border-l">
+                <p className="text-[12.5px] tracking-[0.08em] text-brand uppercase">{t({ en: "Now", es: "Ahora" })}</p>
+                <p className="mt-2.5 text-[16px] leading-relaxed">{it.after}</p>
+              </div>
+            </li>
+          </FadeUp>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 /**
